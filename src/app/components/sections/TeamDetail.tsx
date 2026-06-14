@@ -34,7 +34,11 @@ export function TeamDetail({ teamId, onBack }: TeamDetailProps) {
 
             <div className="flex-1 space-y-6">
               <div>
-                <div className="text-5xl mb-2">{team.flag}</div>
+                <img
+                  src={`https://flagcdn.com/w80/${team.flagCode}.png`}
+                  alt={team.name}                
+                  className="w-32 h-24 object-cover rounded-xl shadow-lg"
+                />
                 <h1 className="text-4xl mb-2 text-gray-800">{selectedPlayer.name}</h1>
                 <div className="flex items-center gap-4 text-gray-600">
                   <span className="text-2xl font-bold text-[#003B7A]">#{selectedPlayer.number}</span>

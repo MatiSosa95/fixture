@@ -1,29 +1,24 @@
-import { groupStandings } from '../../data/mockData';
+import { groupStandings, teams } from '../../data/mockData';
 import { useState } from 'react';
 
 export function Standings() {
   const [selectedGroup, setSelectedGroup] = useState<string>('A');
-  const groups = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
 
   const currentStandings = groupStandings[selectedGroup] || [];
 
   const getTeamFlag = (teamName: string) => {
-    const flagMap: Record<string, string> = {
-      'Argentina': '🇦🇷',
-      'México': '🇲🇽',
-      'Estados Unidos': '🇺🇸',
-      'Canadá': '🇨🇦',
-      'Brasil': '🇧🇷',
-      'Alemania': '🇩🇪',
-      'Francia': '🇫🇷',
-      'Inglaterra': '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
-      'España': '🇪🇸',
-      'Italia': '🇮🇹',
-      'Portugal': '🇵🇹',
-      'Uruguay': '🇺🇾'
-    };
-    return flagMap[teamName] || '🏴';
-  };
+    const team = teams.find(t => t.name === teamName);
+    if (!team) return null;
+    return (
+      <img
+        src={`https://flagcdn.com/w40/${team.flagCode}.png`}
+        alt={teamName}
+        className="w-10 h-7 object-cover rounded shadow-sm"
+        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+    />
+  );
+};
 
   return (
     <div>
@@ -80,7 +75,7 @@ export function Standings() {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <span className="text-3xl">{getTeamFlag(standing.team)}</span>
+                      {getTeamFlag(standing.team)}
                       <span className="font-semibold text-gray-800">{standing.team}</span>
                     </div>
                   </td>

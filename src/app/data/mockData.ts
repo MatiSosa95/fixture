@@ -20,6 +20,7 @@ export interface Team {
   id: string;
   name: string;
   flag: string;
+  flagCode: string;
   confederation: string;
   coach: string;
   fifaRanking: number;
@@ -40,7 +41,7 @@ export interface Match {
   group: string;
   homeScore?: number;
   awayScore?: number;
-  phase: 'Group Stage' | 'Round of 16' | 'Quarter Finals' | 'Semi Finals' | 'Final';
+  phase: 'Group Stage' | 'Round of 32' | 'Round of 16' | 'Quarter Finals' | 'Semi Finals' | 'Final';
   status: 'scheduled' | 'live' | 'finished';
 }
 
@@ -66,205 +67,6 @@ export interface GroupStanding {
   points: number;
 }
 
-export const teams: Team[] = [
-  {
-    id: 'arg',
-    name: 'Argentina',
-    flag: '🇦🇷',
-    confederation: 'CONMEBOL',
-    coach: 'Lionel Scaloni',
-    fifaRanking: 1,
-    worldCupParticipations: 18,
-    bestResult: 'Campeón (1978, 1986, 2022)',
-    group: 'A',
-    players: [
-      {
-        id: 'messi',
-        name: 'Lionel Messi',
-        number: 10,
-        position: 'FW',
-        club: 'Inter Miami',
-        age: 38,
-        height: 170,
-        weight: 72,
-        caps: 187,
-        goals: 106,
-        assists: 58,
-        minutes: 15890,
-        yellowCards: 8,
-        redCards: 0,
-        worldCupHistory: 'Qatar 2022: Campeón, 7 goles'
-      },
-      {
-        id: 'dibu',
-        name: 'Emiliano Martínez',
-        number: 23,
-        position: 'GK',
-        club: 'Aston Villa',
-        age: 33,
-        height: 195,
-        weight: 88,
-        caps: 45,
-        goals: 0,
-        assists: 0,
-        minutes: 4050,
-        yellowCards: 3,
-        redCards: 0,
-        worldCupHistory: 'Qatar 2022: Campeón, Guante de Oro'
-      }
-    ]
-  },
-  {
-    id: 'mex',
-    name: 'México',
-    flag: '🇲🇽',
-    confederation: 'CONCACAF',
-    coach: 'Javier Aguirre',
-    fifaRanking: 12,
-    worldCupParticipations: 17,
-    bestResult: 'Cuartos de Final (1970, 1986)',
-    group: 'A',
-    players: [
-      {
-        id: 'ochoa',
-        name: 'Guillermo Ochoa',
-        number: 13,
-        position: 'GK',
-        club: 'Salernitana',
-        age: 40,
-        height: 185,
-        weight: 80,
-        caps: 142,
-        goals: 0,
-        assists: 0,
-        minutes: 12780,
-        yellowCards: 2,
-        redCards: 0,
-        worldCupHistory: '5 Mundiales, destacadas actuaciones'
-      }
-    ]
-  },
-  {
-    id: 'usa',
-    name: 'Estados Unidos',
-    flag: '🇺🇸',
-    confederation: 'CONCACAF',
-    coach: 'Gregg Berhalter',
-    fifaRanking: 11,
-    worldCupParticipations: 11,
-    bestResult: 'Tercer Lugar (1930)',
-    group: 'B',
-    players: []
-  },
-  {
-    id: 'can',
-    name: 'Canadá',
-    flag: '🇨🇦',
-    confederation: 'CONCACAF',
-    coach: 'Jesse Marsch',
-    fifaRanking: 40,
-    worldCupParticipations: 3,
-    bestResult: 'Fase de Grupos (2022)',
-    group: 'B',
-    players: []
-  },
-  {
-    id: 'bra',
-    name: 'Brasil',
-    flag: '🇧🇷',
-    confederation: 'CONMEBOL',
-    coach: 'Dorival Júnior',
-    fifaRanking: 5,
-    worldCupParticipations: 22,
-    bestResult: 'Campeón (5 veces)',
-    group: 'C',
-    players: []
-  },
-  {
-    id: 'ger',
-    name: 'Alemania',
-    flag: '🇩🇪',
-    confederation: 'UEFA',
-    coach: 'Julian Nagelsmann',
-    fifaRanking: 10,
-    worldCupParticipations: 20,
-    bestResult: 'Campeón (4 veces)',
-    group: 'C',
-    players: []
-  },
-  {
-    id: 'fra',
-    name: 'Francia',
-    flag: '🇫🇷',
-    confederation: 'UEFA',
-    coach: 'Didier Deschamps',
-    fifaRanking: 2,
-    worldCupParticipations: 16,
-    bestResult: 'Campeón (1998, 2018)',
-    group: 'D',
-    players: []
-  },
-  {
-    id: 'eng',
-    name: 'Inglaterra',
-    flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
-    confederation: 'UEFA',
-    coach: 'Gareth Southgate',
-    fifaRanking: 4,
-    worldCupParticipations: 16,
-    bestResult: 'Campeón (1966)',
-    group: 'D',
-    players: []
-  },
-  {
-    id: 'esp',
-    name: 'España',
-    flag: '🇪🇸',
-    confederation: 'UEFA',
-    coach: 'Luis de la Fuente',
-    fifaRanking: 8,
-    worldCupParticipations: 16,
-    bestResult: 'Campeón (2010)',
-    group: 'E',
-    players: []
-  },
-  {
-    id: 'ita',
-    name: 'Italia',
-    flag: '🇮🇹',
-    confederation: 'UEFA',
-    coach: 'Luciano Spalletti',
-    fifaRanking: 9,
-    worldCupParticipations: 18,
-    bestResult: 'Campeón (4 veces)',
-    group: 'E',
-    players: []
-  },
-  {
-    id: 'por',
-    name: 'Portugal',
-    flag: '🇵🇹',
-    confederation: 'UEFA',
-    coach: 'Roberto Martínez',
-    fifaRanking: 6,
-    worldCupParticipations: 9,
-    bestResult: 'Tercer Lugar (1966)',
-    group: 'F',
-    players: []
-  },
-  {
-    id: 'uru',
-    name: 'Uruguay',
-    flag: '🇺🇾',
-    confederation: 'CONMEBOL',
-    coach: 'Marcelo Bielsa',
-    fifaRanking: 14,
-    worldCupParticipations: 14,
-    bestResult: 'Campeón (1930, 1950)',
-    group: 'F',
-    players: []
-  }
-];
 
 export const stadiums: Stadium[] = [
   {
@@ -420,29 +222,156 @@ export const matches: Match[] = [
   }
 ];
 
+export const teams: Team[] = [
+  // GRUPO A
+  { id: 'mex', name: 'México', flag: '🇲🇽', flagCode: 'mx', confederation: 'CONCACAF', coach: 'Javier Aguirre', fifaRanking: 12, worldCupParticipations: 17, bestResult: 'Cuartos de Final (1970, 1986)', group: 'A', players: [] },
+  { id: 'rsa', name: 'Sudáfrica', flag: '🇿🇦', flagCode: 'za', confederation: 'CAF', coach: 'Hugo Broos', fifaRanking: 60, worldCupParticipations: 3, bestResult: 'Fase de Grupos', group: 'A', players: [] },
+  { id: 'kor', name: 'Corea del Sur', flag: '🇰🇷', flagCode: 'kr', confederation: 'AFC', coach: 'Hong Myung-bo', fifaRanking: 22, worldCupParticipations: 11, bestResult: 'Semifinal (2002)', group: 'A', players: [] },
+  { id: 'cze', name: 'Chequia', flag: '🇨🇿', flagCode: 'cz', confederation: 'UEFA', coach: 'Ivan Hasek', fifaRanking: 37, worldCupParticipations: 9, bestResult: 'Semifinal (1990)', group: 'A', players: [] },
+
+  // GRUPO B
+  { id: 'can', name: 'Canadá', flag: '🇨🇦', flagCode: 'ca', confederation: 'CONCACAF', coach: 'Jesse Marsch', fifaRanking: 40, worldCupParticipations: 3, bestResult: 'Fase de Grupos (2022)', group: 'B', players: [] },
+  { id: 'sui', name: 'Suiza', flag: '🇨🇭', flagCode: 'ch', confederation: 'UEFA', coach: 'Murat Yakin', fifaRanking: 19, worldCupParticipations: 12, bestResult: 'Cuartos de Final (1934, 1938, 1954)', group: 'B', players: [] },
+  { id: 'qat', name: 'Qatar', flag: '🇶🇦', flagCode: 'qa', confederation: 'AFC', coach: 'Marquez Lopez', fifaRanking: 58, worldCupParticipations: 2, bestResult: 'Fase de Grupos (2022)', group: 'B', players: [] },
+  { id: 'bih', name: 'Bosnia y Herzegovina', flag: '🇧🇦', flagCode: 'ba', confederation: 'UEFA', coach: 'Sergej Barbarez', fifaRanking: 63, worldCupParticipations: 2, bestResult: 'Fase de Grupos (2014)', group: 'B', players: [] },
+
+  // GRUPO C
+  { id: 'bra', name: 'Brasil', flag: '🇧🇷', flagCode: 'br', confederation: 'CONMEBOL', coach: 'Dorival Júnior', fifaRanking: 5, worldCupParticipations: 22, bestResult: 'Campeón (5 veces)', group: 'C', players: [] },
+  { id: 'mar', name: 'Marruecos', flag: '🇲🇦', flagCode: 'ma', confederation: 'CAF', coach: 'Walid Regragui', fifaRanking: 14, worldCupParticipations: 7, bestResult: 'Semifinal (2022)', group: 'C', players: [] },
+  { id: 'hai', name: 'Haití', flag: '🇭🇹', flagCode: 'ht', confederation: 'CONCACAF', coach: 'Marc Collat', fifaRanking: 83, worldCupParticipations: 1, bestResult: 'Fase de Grupos (1974)', group: 'C', players: [] },
+  { id: 'sco', name: 'Escocia', flag: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', flagCode: 'gb-sct', confederation: 'UEFA', coach: 'Steve Clarke', fifaRanking: 39, worldCupParticipations: 8, bestResult: 'Fase de Grupos', group: 'C', players: [] },
+
+  // GRUPO D
+  { id: 'usa', name: 'Estados Unidos', flag: '🇺🇸', flagCode: 'us', confederation: 'CONCACAF', coach: 'Mauricio Pochettino', fifaRanking: 11, worldCupParticipations: 11, bestResult: 'Tercer Lugar (1930)', group: 'D', players: [] },
+  { id: 'par', name: 'Paraguay', flag: '🇵🇾', flagCode: 'py', confederation: 'CONMEBOL', coach: 'Gustavo Alfaro', fifaRanking: 55, worldCupParticipations: 9, bestResult: 'Cuartos de Final (1986, 2010)', group: 'D', players: [] },
+  { id: 'aus', name: 'Australia', flag: '🇦🇺', flagCode: 'au', confederation: 'AFC', coach: 'Tony Popovic', fifaRanking: 23, worldCupParticipations: 6, bestResult: 'Cuartos de Final (2006)', group: 'D', players: [] },
+  { id: 'tur', name: 'Turquía', flag: '🇹🇷', flagCode: 'tr', confederation: 'UEFA', coach: 'Vincenzo Montella', fifaRanking: 29, worldCupParticipations: 3, bestResult: 'Tercer Lugar (2002)', group: 'D', players: [] },
+
+  // GRUPO E
+  { id: 'ger', name: 'Alemania', flag: '🇩🇪', flagCode: 'de', confederation: 'UEFA', coach: 'Julian Nagelsmann', fifaRanking: 10, worldCupParticipations: 20, bestResult: 'Campeón (4 veces)', group: 'E', players: [] },
+  { id: 'cur', name: 'Curazao', flag: '🇨🇼', flagCode: 'cw', confederation: 'CONCACAF', coach: 'Remko Bicentini', fifaRanking: 89, worldCupParticipations: 1, bestResult: 'Fase de Grupos (2026)', group: 'E', players: [] },
+  { id: 'civ', name: 'Costa de Marfil', flag: '🇨🇮', flagCode: 'ci', confederation: 'CAF', coach: 'Emerse Faé', fifaRanking: 48, worldCupParticipations: 4, bestResult: 'Fase de Grupos', group: 'E', players: [] },
+  { id: 'ecu', name: 'Ecuador', flag: '🇪🇨', flagCode: 'ec', confederation: 'CONMEBOL', coach: 'Sébastien Beccacece', fifaRanking: 32, worldCupParticipations: 4, bestResult: 'Segunda Ronda (2006)', group: 'E', players: [] },
+
+  // GRUPO F
+  { id: 'ned', name: 'Países Bajos', flag: '🇳🇱', flagCode: 'nl', confederation: 'UEFA', coach: 'Ronald Koeman', fifaRanking: 7, worldCupParticipations: 11, bestResult: 'Subcampeón (1974, 1978, 2010)', group: 'F', players: [] },
+  { id: 'jpn', name: 'Japón', flag: '🇯🇵', flagCode: 'jp', confederation: 'AFC', coach: 'Hajime Moriyasu', fifaRanking: 17, worldCupParticipations: 8, bestResult: 'Segunda Ronda', group: 'F', players: [] },
+  { id: 'tun', name: 'Túnez', flag: '🇹🇳', flagCode: 'tn', confederation: 'CAF', coach: 'Faouzi Benzarti', fifaRanking: 30, worldCupParticipations: 6, bestResult: 'Fase de Grupos', group: 'F', players: [] },
+  { id: 'swe', name: 'Suecia', flag: '🇸🇪', flagCode: 'se', confederation: 'UEFA', coach: 'Jon Dahl Tomasson', fifaRanking: 24, worldCupParticipations: 12, bestResult: 'Subcampeón (1958)', group: 'F', players: [] },
+
+  // GRUPO G
+  { id: 'bel', name: 'Bélgica', flag: '🇧🇪', flagCode: 'be', confederation: 'UEFA', coach: 'Domenico Tedesco', fifaRanking: 3, worldCupParticipations: 14, bestResult: 'Tercer Lugar (2018)', group: 'G', players: [] },
+  { id: 'egy', name: 'Egipto', flag: '🇪🇬', flagCode: 'eg', confederation: 'CAF', coach: 'Hossam Hassan', fifaRanking: 34, worldCupParticipations: 4, bestResult: 'Fase de Grupos', group: 'G', players: [] },
+  { id: 'irn', name: 'Irán', flag: '🇮🇷', flagCode: 'ir', confederation: 'AFC', coach: 'Amir Ghalenoei', fifaRanking: 20, worldCupParticipations: 6, bestResult: 'Fase de Grupos', group: 'G', players: [] },
+  { id: 'nzl', name: 'Nueva Zelanda', flag: '🇳🇿', flagCode: 'nz', confederation: 'OFC', coach: 'Darren Bazeley', fifaRanking: 97, worldCupParticipations: 3, bestResult: 'Fase de Grupos', group: 'G', players: [] },
+
+  // GRUPO H
+  { id: 'esp', name: 'España', flag: '🇪🇸', flagCode: 'es', confederation: 'UEFA', coach: 'Luis de la Fuente', fifaRanking: 8, worldCupParticipations: 16, bestResult: 'Campeón (2010)', group: 'H', players: [] },
+  { id: 'cpv', name: 'Cabo Verde', flag: '🇨🇻', flagCode: 'cv', confederation: 'CAF', coach: 'Bubista', fifaRanking: 71, worldCupParticipations: 1, bestResult: 'Fase de Grupos (2026)', group: 'H', players: [] },
+  { id: 'ksa', name: 'Arabia Saudita', flag: '🇸🇦', flagCode: 'sa', confederation: 'AFC', coach: 'Roberto Mancini', fifaRanking: 56, worldCupParticipations: 7, bestResult: 'Segunda Ronda (1994)', group: 'H', players: [] },
+  { id: 'uru', name: 'Uruguay', flag: '🇺🇾', flagCode: 'uy', confederation: 'CONMEBOL', coach: 'Marcelo Bielsa', fifaRanking: 14, worldCupParticipations: 14, bestResult: 'Campeón (1930, 1950)', group: 'H', players: [] },
+
+  // GRUPO I
+  { id: 'fra', name: 'Francia', flag: '🇫🇷', flagCode: 'fr', confederation: 'UEFA', coach: 'Didier Deschamps', fifaRanking: 2, worldCupParticipations: 16, bestResult: 'Campeón (1998, 2018)', group: 'I', players: [] },
+  { id: 'sen', name: 'Senegal', flag: '🇸🇳', flagCode: 'sn', confederation: 'CAF', coach: 'Aliou Cissé', fifaRanking: 18, worldCupParticipations: 4, bestResult: 'Cuartos de Final (2002)', group: 'I', players: [] },
+  { id: 'nor', name: 'Noruega', flag: '🇳🇴', flagCode: 'no', confederation: 'UEFA', coach: 'Stale Solbakken', fifaRanking: 26, worldCupParticipations: 3, bestResult: 'Cuartos de Final (1938)', group: 'I', players: [] },
+  { id: 'irq', name: 'Irak', flag: '🇮🇶', flagCode: 'iq', confederation: 'AFC', coach: 'Jesús Casas', fifaRanking: 58, worldCupParticipations: 2, bestResult: 'Fase de Grupos (1986)', group: 'I', players: [] },
+
+  // GRUPO J
+  {
+    id: 'arg', name: 'Argentina', flag: '🇦🇷', flagCode: 'ar', confederation: 'CONMEBOL', coach: 'Lionel Scaloni', fifaRanking: 1, worldCupParticipations: 18, bestResult: 'Campeón (1978, 1986, 2022)', group: 'J',
+    players: [
+      { id: 'messi', name: 'Lionel Messi', number: 10, position: 'FW', club: 'Inter Miami', age: 38, height: 170, weight: 72, caps: 187, goals: 106, assists: 58, minutes: 15890, yellowCards: 8, redCards: 0, worldCupHistory: 'Qatar 2022: Campeón, 7 goles' },
+      { id: 'dibu', name: 'Emiliano Martínez', number: 23, position: 'GK', club: 'Aston Villa', age: 33, height: 195, weight: 88, caps: 45, goals: 0, assists: 0, minutes: 4050, yellowCards: 3, redCards: 0, worldCupHistory: 'Qatar 2022: Campeón, Guante de Oro' }
+    ]
+  },
+  { id: 'alg', name: 'Argelia', flag: '🇩🇿', flagCode: 'dz', confederation: 'CAF', coach: 'Vladimir Petkovic', fifaRanking: 35, worldCupParticipations: 4, bestResult: 'Segunda Ronda (2014)', group: 'J', players: [] },
+  { id: 'aut', name: 'Austria', flag: '🇦🇹', flagCode: 'at', confederation: 'UEFA', coach: 'Ralf Rangnick', fifaRanking: 25, worldCupParticipations: 7, bestResult: 'Tercer Lugar (1954)', group: 'J', players: [] },
+  { id: 'jor', name: 'Jordania', flag: '🇯🇴', flagCode: 'jo', confederation: 'AFC', coach: 'Hussein Ammouta', fifaRanking: 68, worldCupParticipations: 1, bestResult: 'Fase de Grupos (2026)', group: 'J', players: [] },
+
+  // GRUPO K
+  { id: 'por', name: 'Portugal', flag: '🇵🇹', flagCode: 'pt', confederation: 'UEFA', coach: 'Roberto Martínez', fifaRanking: 6, worldCupParticipations: 9, bestResult: 'Tercer Lugar (1966)', group: 'K', players: [] },
+  { id: 'col', name: 'Colombia', flag: '🇨🇴', flagCode: 'co', confederation: 'CONMEBOL', coach: 'Néstor Lorenzo', fifaRanking: 13, worldCupParticipations: 7, bestResult: 'Cuartos de Final (2014)', group: 'K', players: [] },
+  { id: 'uzb', name: 'Uzbekistán', flag: '🇺🇿', flagCode: 'uz', confederation: 'AFC', coach: 'Srecko Katanec', fifaRanking: 62, worldCupParticipations: 1, bestResult: 'Fase de Grupos (2026)', group: 'K', players: [] },
+  { id: 'cod', name: 'R.D. Congo', flag: '🇨🇩', flagCode: 'cd', confederation: 'CAF', coach: 'Sébastien Desabre', fifaRanking: 52, worldCupParticipations: 2, bestResult: 'Cuartos de Final (1970)', group: 'K', players: [] },
+
+  // GRUPO L
+  { id: 'eng', name: 'Inglaterra', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', flagCode: 'gb-eng', confederation: 'UEFA', coach: 'Thomas Tuchel', fifaRanking: 4, worldCupParticipations: 16, bestResult: 'Campeón (1966)', group: 'L', players: [] },
+  { id: 'cro', name: 'Croacia', flag: '🇭🇷', flagCode: 'hr', confederation: 'UEFA', coach: 'Zlatko Dalic', fifaRanking: 9, worldCupParticipations: 7, bestResult: 'Subcampeón (2018)', group: 'L', players: [] },
+  { id: 'gha', name: 'Ghana', flag: '🇬🇭', flagCode: 'gh', confederation: 'CAF', coach: 'Otto Addo', fifaRanking: 61, worldCupParticipations: 4, bestResult: 'Cuartos de Final (2010)', group: 'L', players: [] },
+  { id: 'pan', name: 'Panamá', flag: '🇵🇦', flagCode: 'pa', confederation: 'CONCACAF', coach: 'Thomas Christiansen', fifaRanking: 77, worldCupParticipations: 2, bestResult: 'Fase de Grupos (2018)', group: 'L', players: [] },
+];
 export const groupStandings: Record<string, GroupStanding[]> = {
   A: [
-    { team: 'Argentina', played: 2, won: 2, drawn: 0, lost: 0, goalsFor: 5, goalsAgainst: 1, goalDifference: 4, points: 6 },
-    { team: 'México', played: 2, won: 1, drawn: 0, lost: 1, goalsFor: 3, goalsAgainst: 3, goalDifference: 0, points: 3 }
+    { team: 'México', played: 1, won: 1, drawn: 0, lost: 0, goalsFor: 2, goalsAgainst: 0, goalDifference: 2, points: 3 },
+    { team: 'Corea del Sur', played: 1, won: 1, drawn: 0, lost: 0, goalsFor: 2, goalsAgainst: 1, goalDifference: 1, points: 3 },
+    { team: 'Sudáfrica', played: 1, won: 0, drawn: 0, lost: 1, goalsFor: 0, goalsAgainst: 2, goalDifference: -2, points: 0 },
+    { team: 'Chequia', played: 1, won: 0, drawn: 0, lost: 1, goalsFor: 1, goalsAgainst: 2, goalDifference: -1, points: 0 },
   ],
   B: [
-    { team: 'Estados Unidos', played: 2, won: 1, drawn: 1, lost: 0, goalsFor: 4, goalsAgainst: 2, goalDifference: 2, points: 4 },
-    { team: 'Canadá', played: 2, won: 0, drawn: 1, lost: 1, goalsFor: 2, goalsAgainst: 4, goalDifference: -2, points: 1 }
+    { team: 'Canadá', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Suiza', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Qatar', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Bosnia y Herzegovina', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
   ],
   C: [
-    { team: 'Brasil', played: 2, won: 2, drawn: 0, lost: 0, goalsFor: 6, goalsAgainst: 2, goalDifference: 4, points: 6 },
-    { team: 'Alemania', played: 2, won: 1, drawn: 0, lost: 1, goalsFor: 4, goalsAgainst: 3, goalDifference: 1, points: 3 }
+    { team: 'Brasil', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Marruecos', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Haití', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Escocia', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
   ],
   D: [
-    { team: 'Francia', played: 2, won: 2, drawn: 0, lost: 0, goalsFor: 5, goalsAgainst: 2, goalDifference: 3, points: 6 },
-    { team: 'Inglaterra', played: 2, won: 1, drawn: 0, lost: 1, goalsFor: 4, goalsAgainst: 4, goalDifference: 0, points: 3 }
+    { team: 'Estados Unidos', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Paraguay', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Australia', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Turquía', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
   ],
   E: [
-    { team: 'España', played: 2, won: 1, drawn: 1, lost: 0, goalsFor: 3, goalsAgainst: 2, goalDifference: 1, points: 4 },
-    { team: 'Italia', played: 2, won: 0, drawn: 1, lost: 1, goalsFor: 2, goalsAgainst: 3, goalDifference: -1, points: 1 }
+    { team: 'Alemania', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Curazao', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Costa de Marfil', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Ecuador', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
   ],
   F: [
-    { team: 'Portugal', played: 2, won: 1, drawn: 1, lost: 0, goalsFor: 4, goalsAgainst: 3, goalDifference: 1, points: 4 },
-    { team: 'Uruguay', played: 2, won: 1, drawn: 0, lost: 1, goalsFor: 3, goalsAgainst: 3, goalDifference: 0, points: 3 }
-  ]
+    { team: 'Países Bajos', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Japón', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Túnez', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Suecia', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+  ],
+  G: [
+    { team: 'Bélgica', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Egipto', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Irán', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Nueva Zelanda', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+  ],
+  H: [
+    { team: 'España', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Cabo Verde', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Arabia Saudita', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Uruguay', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+  ],
+  I: [
+    { team: 'Francia', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Senegal', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Noruega', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Irak', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+  ],
+  J: [
+    { team: 'Argentina', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Argelia', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Austria', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Jordania', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+  ],
+  K: [
+    { team: 'Portugal', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Colombia', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Uzbekistán', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'R.D. Congo', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+  ],
+  L: [
+    { team: 'Inglaterra', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Croacia', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Ghana', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+    { team: 'Panamá', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 },
+  ],
 };

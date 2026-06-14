@@ -14,7 +14,7 @@ export function Header({ currentSection, onNavigate }: HeaderProps) {
   const menuItems = [
     { id: 'home', label: 'Inicio' },
     { id: 'groups', label: 'Grupos' },
-    { id: 'teams', label: 'Selecciones' },
+    //{ id: 'teams', label: 'Selecciones' },
     { id: 'fixtures', label: 'Fixture' },
     { id: 'results', label: 'Resultados' },
     { id: 'standings', label: 'Posiciones' },

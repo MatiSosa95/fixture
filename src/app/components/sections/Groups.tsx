@@ -5,7 +5,7 @@ interface GroupsProps {
 }
 
 export function Groups({ onSelectTeam }: GroupsProps) {
-  const groups = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
 
   const getTeamsByGroup = (group: string) => {
     return teams.filter(team => team.group === group);
@@ -32,7 +32,12 @@ export function Groups({ onSelectTeam }: GroupsProps) {
                     <div className="flex items-center justify-center w-8 h-8 bg-[#003B7A] text-white rounded-full font-semibold text-sm">
                       {index + 1}
                     </div>
-                    <span className="text-3xl">{team.flag}</span>
+                    <img
+                    src={`https://flagcdn.com/w40/${team.flagCode}.png`}
+                    alt={team.name}
+                    className="w-10 h-7 object-cover rounded shadow-sm"
+                    onError={(e) => { e.currentTarget.src = ''; e.currentTarget.style.display = 'none'; }}
+/>
                     <div className="flex-1">
                       <div className="font-semibold text-gray-800">{team.name}</div>
                       <div className="text-sm text-gray-500">FIFA Ranking: {team.fifaRanking}</div>

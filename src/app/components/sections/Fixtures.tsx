@@ -1,13 +1,22 @@
 import { Calendar, MapPin, Clock } from 'lucide-react';
-import { matches } from '../../data/mockData';
+import { matches, teams } from '../../data/mockData';
 import { useState } from 'react';
 
 export function Fixtures() {
   const [filterGroup, setFilterGroup] = useState<string>('all');
   const [filterPhase, setFilterPhase] = useState<string>('all');
 
-  const groups = ['all', 'A', 'B', 'C', 'D', 'E', 'F'];
-  const phases = ['all', 'Group Stage', 'Round of 16', 'Quarter Finals', 'Semi Finals', 'Final'];
+  const groups = ['all', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
+  const phases = ['all', 'Group Stage', 'Round of 32', 'Round of 16', 'Quarter Finals', 'Semi Finals', 'Final'];
+
+  const phaseLabels: Record<string, string> = {
+    'Group Stage': 'Fase de Grupos',
+    'Round of 32': 'Dieciseisavos de Final',
+    'Round of 16': 'Octavos de Final',
+    'Quarter Finals': 'Cuartos de Final',
+    'Semi Finals': 'Semifinales',
+    'Final': 'Final',
+  };
 
   const filteredMatches = matches.filter(match => {
     const groupMatch = filterGroup === 'all' || match.group === filterGroup;
@@ -15,29 +24,31 @@ export function Fixtures() {
     return groupMatch && phaseMatch;
   });
 
-  const getTeamFlag = (teamName: string) => {
-    const flagMap: Record<string, string> = {
-      'México': '🇲🇽',
-      'Argentina': '🇦🇷',
-      'Estados Unidos': '🇺🇸',
-      'Canadá': '🇨🇦',
-      'Brasil': '🇧🇷',
-      'Alemania': '🇩🇪',
-      'Francia': '🇫🇷',
-      'Inglaterra': '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
-      'España': '🇪🇸',
-      'Italia': '🇮🇹',
-      'Portugal': '🇵🇹',
-      'Uruguay': '🇺🇾'
-    };
-    return flagMap[teamName] || '🏴';
+  const getFlagImg = (teamName: string) => {
+    const team = teams.find(t => t.name === teamName);
+    if (!team) return <span className="text-4xl">🏴</span>;
+    return (
+      <img
+        src={`https://flagcdn.com/w80/${team.flagCode}.png`}
+        alt={teamName}
+        className="w-16 h-11 object-cover rounded shadow-md"
+        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+      />
+    );
+  };
+
+  const getStatusBadge = (status: string) => {
+    if (status === 'finished') return <span className="bg-gray-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Finalizado</span>;
+    if (status === 'live') return <span className="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold animate-pulse">EN VIVO</span>;
+    return <span className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Programado</span>;
   };
 
   return (
     <div>
       <h1 className="text-4xl mb-8 text-gray-800">Fixture del Mundial</h1>
 
-      <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+      {/* FILTROS */}
+      <div className="bg-white rounded-xl shadow-lg p-6 mb-8 border border-gray-100">
         <h3 className="font-semibold text-gray-800 mb-4">Filtros</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
@@ -62,59 +73,81 @@ export function Fixtures() {
             >
               <option value="all">Todas las fases</option>
               {phases.slice(1).map(phase => (
-                <option key={phase} value={phase}>{phase}</option>
+                <option key={phase} value={phase}>{phaseLabels[phase]}</option>
               ))}
             </select>
           </div>
         </div>
       </div>
 
+      {/* LISTA DE PARTIDOS */}
       <div className="space-y-4">
         {filteredMatches.map(match => (
           <div key={match.id} className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow">
-            <div className="bg-gradient-to-r from-gray-50 to-white px-6 py-3 border-b border-gray-100">
-              <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
+
+            {/* HEADER PARTIDO */}
+            <div className="bg-gradient-to-r from-[#003B7A] to-[#0055A5] px-6 py-3">
+              <div className="flex flex-wrap items-center gap-4 text-sm text-white/90">
                 <div className="flex items-center gap-2">
-                  <Calendar size={16} />
+                  <Calendar size={15} />
                   <span>{match.date}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock size={16} />
+                  <Clock size={15} />
                   <span>{match.time}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MapPin size={16} />
+                  <MapPin size={15} />
                   <span>{match.city}</span>
                 </div>
-                <span className="ml-auto bg-[#003B7A] text-white px-3 py-1 rounded-full text-xs">
-                  Grupo {match.group}
-                </span>
+                <div className="ml-auto flex items-center gap-2">
+                  {getStatusBadge(match.status)}
+                  <span className="bg-white/20 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                    Grupo {match.group}
+                  </span>
+                </div>
               </div>
             </div>
 
+            {/* CUERPO PARTIDO */}
             <div className="p-6">
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+
+                {/* EQUIPO LOCAL */}
                 <div className="flex items-center gap-4 flex-1">
-                  <span className="text-5xl">{getTeamFlag(match.homeTeam)}</span>
+                  {getFlagImg(match.homeTeam)}
                   <div className="text-lg font-semibold text-gray-800">{match.homeTeam}</div>
                 </div>
 
+                {/* MARCADOR O VS */}
                 <div className="text-center px-6">
-                  <div className="text-3xl font-bold text-[#003B7A]">VS</div>
-                  <div className="text-xs text-gray-500 mt-1">{match.phase}</div>
+                  {match.status === 'finished' ? (
+                    <div className="flex items-center gap-4">
+                      <span className="text-4xl font-bold text-[#003B7A]">{match.homeScore}</span>
+                      <span className="text-2xl text-gray-400">-</span>
+                      <span className="text-4xl font-bold text-[#003B7A]">{match.awayScore}</span>
+                    </div>
+                  ) : (
+                    <div className="text-3xl font-bold text-[#003B7A]">VS</div>
+                  )}
+                  <div className="text-xs text-gray-500 mt-1">{phaseLabels[match.phase]}</div>
                 </div>
 
+                {/* EQUIPO VISITANTE */}
                 <div className="flex items-center gap-4 flex-1 md:flex-row-reverse">
-                  <span className="text-5xl">{getTeamFlag(match.awayTeam)}</span>
+                  {getFlagImg(match.awayTeam)}
                   <div className="text-lg font-semibold text-gray-800 md:text-right">{match.awayTeam}</div>
                 </div>
+
               </div>
 
-              <div className="mt-4 pt-4 border-t border-gray-100 text-center text-sm text-gray-600">
+              {/* ESTADIO */}
+              <div className="mt-4 pt-4 border-t border-gray-100 text-center text-sm text-gray-500">
                 <MapPin size={14} className="inline mr-1" />
                 {match.stadium}
               </div>
             </div>
+
           </div>
         ))}
       </div>
