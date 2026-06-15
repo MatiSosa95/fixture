@@ -1,10 +1,10 @@
 from flask import Flask, redirect, url_for
 from flask_login import LoginManager
 
-from BackEnd.routes.auth_route import auth_bp
-from models.db import db
-from models.user import User
-from config.config import DATABASE_CONNECTION_URI
+from .routes.auth_route import auth_bp
+from .models.db import db
+from .models.users import Users
+from .config.config import DATABASE_CONNECTION_URI
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_CONNECTION_URI
@@ -22,7 +22,7 @@ app.register_blueprint(auth_bp)
 
 @login_manager.user_loader
 def load_user(user_id):
-    return User.query.get(int(user_id))
+    return Users.query.get(int(user_id))
 
 @app.route('/')
 def index():
@@ -31,26 +31,27 @@ def index():
 with app.app_context():
     db.create_all()
 
-    if not User.query.filter_by(username="superadmin").first():
-        superadmin = User(
-            username="superadmin",
+    if not Users.query.filter_by(name="superadmin").first():
+        superadmin = Users(
+            name="superadmin",
             email="superadmin@superadmin.com",
-            role="superadmin",
+            type="superadmin",
         )
         superadmin.set_password("superadmin123")
         db.session.add(superadmin)
 
-        admin = User(
-            username="admin",
+        admin = Users(
+            name="admin",
             email="admin@admin.com",
-            role="admin",
+            type="admin",
         )
         admin.set_password("admin123")
         db.session.add(admin)
 
-        user = User(
-            username="user",
+        user = Users(
+            name="user",
             email="user@user.com",
+            type="user",
         )
         user.set_password("user123")
         db.session.add(user)
@@ -58,7 +59,7 @@ with app.app_context():
         db.session.commit()
         print("Ejmplo de superadmin, admin y user completos")
 
-    if __name__ == "__main__":
-        app.run(debug=True)
+if __name__ == "__main__":
+     app.run(debug=True)
 
 
