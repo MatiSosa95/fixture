@@ -6,6 +6,13 @@ from models.db import db
 from models.users import Users
 from config.config import DATABASE_CONNECTION_URI
 
+
+from data_base import create_database_futdata
+def create_database():
+    create_database_futdata()
+    
+    return app
+
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_CONNECTION_URI
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
