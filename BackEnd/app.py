@@ -65,3 +65,11 @@ def create_app():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+@app.route('/api/players/<int:player_id>/restore', methods=['POST'])
+def restore_player(player_id):
+    player = Player.get_by_id(player_id, include_inactive=True)
+    if not player:
+        return jsonify({"error": "Jugador no encontrado"}), 404
+    player.restore()
+    return jsonify({"message": "Jugador restaurado correctamente"})
