@@ -11,7 +11,14 @@ Proyecto para programación III de la carrera de Desarrollo de Software
 
 ## Descripción General
 
-El **Fisture - Mundial 2026** es una aplicación web desarrollada con arquitectura MVC. El frontend está construido en **React con TypeScript** y consume una **API REST** provista por el backend en **Flask**. El portal permite visualizar información sobre equipos, jugadores, fixture, estadios y posiciones clasificatorias del torneo.
+El **Fixture - Mundial 2026** es una aplicación web desarrollada con arquitectura MVC. El frontend está construido en **React con TypeScript** y consume una **API REST** provista por el backend en **Flask**. El portal permite visualizar información sobre equipos, jugadores, fixture, estadios y posiciones clasificatorias del torneo.
+
+## Metodología de trabajo - Sprints
+
+Para el desarrollo de este proyecto, adoptamos una metodología ágil basada en Sprints, lo que nos permitió organizar el trabajo de manera eficiente, mantener un flujo constante de entregas y adaptarnos rápidamente a los cambios.
+
+### Herramienta usa: Jira
+[Jira](https://proyecto-mundialista.atlassian.net/jira/software/projects/SCRUM/summary)
 
 ## Tecnologías Utilizadas
 
