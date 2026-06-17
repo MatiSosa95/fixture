@@ -38,14 +38,7 @@ def index():
 with app.app_context():
     db.create_all()
 
-    if not Users.query.filter_by(name="superadmin").first():
-        superadmin = Users(
-            name="superadmin",
-            email="superadmin@superadmin.com",
-            type="superadmin",
-        )
-        superadmin.set_password("superadmin123")
-        db.session.add(superadmin)
+    if not Users.query.filter_by(name="admin").first():
 
         admin = Users(
             name="admin",

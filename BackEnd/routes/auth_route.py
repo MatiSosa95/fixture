@@ -81,13 +81,6 @@ def admin():
     users = Users.query.all()
     return render_template('admin.html', users=users, role='admin')
 
-@auth_bp.route('/superadmin')
-@login_required
-@superadmin_required
-def superadmin():
-    # panel del superAdmin. Solo superadmin
-    users = Users.query.all()
-    return render_template('superadmin.html', users=users, role='superadmin')
 
 @auth_bp.errorhandler(401)
 def unauthorized(error):
