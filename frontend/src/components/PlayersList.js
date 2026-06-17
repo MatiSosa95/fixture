@@ -120,7 +120,9 @@ function PlayersList() {
                 <td>{player.weight}</td>
                 <td>{player.position}</td>
                 <td>{player["jersey number"]}</td>
-                <td>{player["team outside the World Cup"]}</td>
+     git add frontend/
+git commit -m "Asegurar que frontend (minúsculas) esté en el repositorio"
+git push origin player           <td>{player["team outside the World Cup"]}</td>
                 <td>{player["date of debut with the national team"]}</td>
                 <td>{player.goals}</td>
                 <td>{player.assists}</td>
