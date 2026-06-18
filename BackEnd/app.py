@@ -17,7 +17,7 @@ app.config['SECRET_KEY'] = 'fifa2026secretkey'
 # Habilita CORS para que React (localhost:5173) pueda llamar al backend
 CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5173", "http://localhost:3000"]}})
 
-db.init_app(app)
+#db.init_app(app)
 
 login_manager = LoginManager()
 login_manager.init_app(app)
