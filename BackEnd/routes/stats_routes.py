@@ -1,6 +1,6 @@
 
 from flask import Blueprint, jsonify
-from ..models import db, Match
+from models import db, Match
 from sqlalchemy import func
 
 stats_bp = Blueprint('stats', __name__)

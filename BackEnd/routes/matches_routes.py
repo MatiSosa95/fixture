@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
-from ..models import Match
+from models import Match
 from models.db import db
-from .auth_route import token_required, admin_required
+from routes.auth_route import login_required, admin_required
 from sqlalchemy import or_
 
 matches_bp = Blueprint('matches', __name__)
@@ -53,7 +53,7 @@ def get_match(match_id):
 
 # ==================== CREATE ====================
 @matches_bp.route('/', methods=['POST'])
-@token_required
+@login_required
 @admin_required
 def create_match():
     data = request.get_json()
@@ -79,7 +79,7 @@ def create_match():
 
 # ==================== UPDATE ====================
 @matches_bp.route('/<int:match_id>', methods=['PUT'])
-@token_required
+@login_required
 @admin_required
 def update_match(match_id):
     match = Match.query.get_or_404(match_id)
@@ -94,7 +94,7 @@ def update_match(match_id):
 
 # ==================== DELETE ====================
 @matches_bp.route('/<int:match_id>', methods=['DELETE'])
-@token_required
+@login_required
 @admin_required
 def delete_match(match_id):
     match = Match.query.get_or_404(match_id)
